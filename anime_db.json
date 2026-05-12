@@ -1,0 +1,109 @@
+[{
+        "id": 1,
+        "title": "Demon Slayer",
+        "genre": "Action, Dark Fantasy, Supernatural",
+        "rating": 8.7,
+        "image": "https://cdn.myanimelist.net/images/anime/1286/99889.jpg",
+        "videoUrl": "https://www.youtube.com/embed/VQGCKyvzIM4",
+        "synopsis": "Tanjiro's life changes when his entire family is slaughtered by demons. He becomes a demon slayer to seek revenge and find a way to turn his sister back to human."
+    },
+    {
+        "id": 2,
+        "title": "Jujutsu Kaisen",
+        "genre": "Action, Comedy, Dark Fantasy",
+        "rating": 8.8,
+        "image": "https://cdn.myanimelist.net/images/anime/1171/109222.jpg",
+        "videoUrl": "https://www.youtube.com/embed/pCLJH_s3PGQ",
+        "synopsis": "A high schooler is forced to swallow a cursed talisman, becoming host to a powerful jujutsu sorcerer. He must now balance school and his new duties."
+    },
+    {
+        "id": 3,
+        "title": "Attack on Titan",
+        "genre": "Action, Dark Fantasy, Drama",
+        "rating": 8.8,
+        "image": "https://cdn.myanimelist.net/images/anime/10/47347.jpg",
+        "videoUrl": "https://www.youtube.com/embed/MGRm-wH8s-c",
+        "synopsis": "Behind massive walls, titans have hunted humanity to near extinction. A young soldier must join the fight against these monstrous beings."
+    },
+    {
+        "id": 4,
+        "title": "Death Note",
+        "genre": "Psychological, Thriller, Mystery",
+        "rating": 8.7,
+        "image": "https://cdn.myanimelist.net/images/anime/5/23428.jpg",
+        "videoUrl": "https://www.youtube.com/embed/NlJZ-5gOJfI",
+        "synopsis": "A genius teenager finds a notebook that kills anyone whose name is written in it. He uses it to rid the world of criminals."
+    },
+    {
+        "id": 5,
+        "title": "Steins;Gate",
+        "genre": "Sci-Fi, Thriller, Drama",
+        "rating": 9.0,
+        "image": "https://cdn.myanimelist.net/images/anime/5/23033.jpg",
+        "videoUrl": "https://www.youtube.com/embed/kTMV0VXmQEw",
+        "synopsis": "A group of friends accidentally discovers how to send messages to the past. They must now prevent a catastrophic future."
+    },
+    {
+        "id": 6,
+        "title": "Fullmetal Alchemist",
+        "genre": "Action, Adventure, Fantasy",
+        "rating": 8.7,
+        "image": "https://cdn.myanimelist.net/images/anime/2/17852.jpg",
+        "videoUrl": "https://www.youtube.com/embed/YTzVf2yXJBA",
+        "synopsis": "Two brothers search for the Philosopher's Stone to restore their bodies after a failed experiment."
+    },
+    {
+        "id": 7,
+        "title": "One Piece",
+        "genre": "Action, Adventure, Comedy",
+        "rating": 8.3,
+        "image": "https://cdn.myanimelist.net/images/anime/6/73245.jpg",
+        "videoUrl": "https://www.youtube.com/embed/JSC_mLtgKJY",
+        "synopsis": "A young pirate sails the seas with his diverse crew to find the legendary treasure and become the Pirate King."
+    },
+    {
+        "id": 8,
+        "title": "Naruto",
+        "genre": "Action, Adventure, Comedy",
+        "rating": 8.3,
+        "image": "https://cdn.myanimelist.net/images/anime/13/10725.jpg",
+        "videoUrl": "https://www.youtube.com/embed/X1bFnvuSwAE",
+        "synopsis": "A young ninja dreams of becoming the strongest leader of his village. He overcomes obstacles and forms powerful friendships."
+    },
+    {
+        "id": 9,
+        "title": "Bleach",
+        "genre": "Action, Adventure, Comedy",
+        "rating": 7.8,
+        "image": "https://cdn.myanimelist.net/images/anime/3/40451.jpg",
+        "videoUrl": "https://www.youtube.com/embed/zuZM8-UKqWo",
+        "synopsis": "A teenager gains the ability to see spirits. He becomes a Soul Reaper to protect humans from malevolent supernatural beings."
+    },
+    {
+        "id": 10,
+        "title": "My Hero Academia",
+        "genre": "Action, Comedy, School",
+        "rating": 8.2,
+        "image": "https://cdn.myanimelist.net/images/anime/10/95002.jpg",
+        "videoUrl": "https://www.youtube.com/embed/TEX5N-8ZIlI",
+        "synopsis": "In a world of superheroes, a powerless teen attends a school for heroes with the help of his idol."
+    },
+    {
+        "id": 11,
+        "title": "Cowboy Bebop",
+        "genre": "Action, Adventure, Comedy",
+        "rating": 8.8,
+        "image": "https://cdn.myanimelist.net/images/anime/4/19644.jpg",
+        "videoUrl": "https://www.youtube.com/embed/_PA-1dSFJBE",
+        "synopsis": "A group of bounty hunters travels through space aboard their ship Bebop, taking on odd jobs for survival."
+    },
+    {
+        "id": 12,
+        "title": "Neon Genesis Evangelion",
+        "genre": "Action, Drama, Sci-Fi",
+        "rating": 7.9,
+        "image": "https://cdn.myanimelist.net/images/anime/1/8465.jpg",
+        "videoUrl": "https://www.youtube.com/embed/apMwRC9Dbow",
+        "synopsis": "Teenagers pilot giant robots to save humanity from mysterious and powerful beings called Angels."
+    }
+]

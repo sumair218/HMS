@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>AnimeHorizon | Immersive Recommendations</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+
+        <!-- BACKGROUND IMAGE SLIDER -->
+        <div class="background-slider" id="backgroundSlider"></div>
+
+        <!-- HEADER / NAV -->
+        <div class="top-bar">
+            <div class="brand">
+                <i class="fas fa-dragon"></i>
+                <h1>AnimeHorizon</h1>
+            </div>
+
+            <!-- Desktop + Mobile overlay nav -->
+            <div class="nav-menu" id="navMenu">
+                <button class="nav-btn active" id="homeNavBtn"><i class="fas fa-home"></i> Home</button>
+                <button class="nav-btn" id="browseNavBtn"><i class="fas fa-film"></i> Browse</button>
+                <button class="nav-btn" id="freeAnimeNavBtn" style="color: #2ecc71;"><i class="fas fa-play-circle"></i> Watch Free</button>
+                <button class="nav-btn" id="aiNavBtn"><i class="fas fa-brain"></i> AI Picks</button>
+                <button class="nav-btn join-nav-btn" id="joinNavBtn"><i class="fas fa-user-plus"></i> Join</button>
+                <button class="nav-btn" id="profileNavBtn" style="display:none;"><i class="fas fa-user-circle"></i> <span id="profileDisplayName">Profile</span></button>
+            </div>
+
+            <!-- Hamburger button (3 CSS bars) -->
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+            </button>
+        </div>
+
+        <!-- ====== LANDING PAGE ====== -->
+        <div id="landingPage" class="page active-page">
+            <div class="landing-content">
+                <div class="landing-text">
+                    <h2 class="landing-title">Welcome to AnimeHorizon</h2>
+                    <p class="landing-subtitle">Discover your next favourite anime with our intelligent recommendation system</p>
+                    <div class="landing-features">
+                        <div class="feature-item"><i class="fas fa-wand-magic-sparkles"></i><span>Smart Recommendations</span></div>
+                        <div class="feature-item"><i class="fas fa-star"></i><span>Top Rated Series</span></div>
+                        <div class="feature-item"><i class="fas fa-heart"></i><span>Save Favourites</span></div>
+                        <div class="feature-item"><i class="fas fa-fire"></i><span>Trending Now</span></div>
+                        <div class="feature-item"><i class="fas fa-trophy"></i><span>Award Winners</span></div>
+                        <div class="feature-item"><i class="fas fa-users"></i><span>Community Reviews</span></div>
+                    </div>
+                    <div class="landing-buttons">
+                        <button class="btn btn-primary" id="browseBtn"><i class="fas fa-play"></i> Start Browsing</button>
+                        <button class="btn btn-secondary" id="joinBtn"><i class="fas fa-user-plus"></i> Join Now</button>
+                    </div>
+                </div>
+                <div class="landing-image-container">
+                    <div class="dragon-animation"><i class="fas fa-dragon"></i></div>
+                    <div class="floating-particles">
+                        <div class="particle"></div>
+                        <div class="particle"></div>
+                        <div class="particle"></div>
+                        <div class="particle"></div>
+                        <div class="particle"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DESKTOP PLAYLIST SECTION -->
+            <div class="desktop-playlist">
+                <h3 class="playlist-title">⭐ Popular Anime</h3>
+                <div class="playlist-carousel">
+                    <!-- JK -->
+                    <div class="playlist-item">
+                        <img src="https://cdn.myanimelist.net/images/anime/1171/109222.jpg" alt="Jujutsu Kaisen">
+                        <div class="playlist-overlay">
+                            <h4>Jujutsu Kaisen</h4>
+                            <p>Action • Supernatural</p>
+                            <div class="playlist-buttons">
+                                <button class="playlist-btn video-btn" onclick="showVideoModal('Jujutsu Kaisen', 'https://www.youtube.com/embed/pCLJH_s3PGQ?autoplay=1')"><i class="fas fa-play"></i> Video</button>
+                                <button class="playlist-btn show-btn" onclick="showDetailsWithAnime(3)"><i class="fas fa-eye"></i> Show</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- DS -->
+                    <div class="playlist-item">
+                        <img src="https://cdn.myanimelist.net/images/anime/1286/99889.jpg" alt="Demon Slayer">
+                        <div class="playlist-overlay">
+                            <h4>Demon Slayer</h4>
+                            <p>Action • Dark Fantasy</p>
+                            <div class="playlist-buttons">
+                                <button class="playlist-btn video-btn" onclick="showVideoModal('Demon Slayer', 'https://www.youtube.com/embed/VQGCKyvzIM4?autoplay=1')"><i class="fas fa-play"></i> Video</button>
+                                <button class="playlist-btn show-btn" onclick="showDetailsWithAnime(1)"><i class="fas fa-eye"></i> Show</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- AOT -->
+                    <div class="playlist-item">
+                        <img src="https://cdn.myanimelist.net/images/anime/10/47347.jpg" alt="Attack on Titan">
+                        <div class="playlist-overlay">
+                            <h4>Attack on Titan</h4>
+                            <p>Action • Mystery</p>
+                            <div class="playlist-buttons">
+                                <button class="playlist-btn video-btn" onclick="showVideoModal('Attack on Titan', 'https://www.youtube.com/embed/MGRmR4R3Yuw?autoplay=1')"><i class="fas fa-play"></i> Video</button>
+                                <button class="playlist-btn show-btn" onclick="showDetailsWithAnime(2)"><i class="fas fa-eye"></i> Show</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- SA -->
+                    <div class="playlist-item">
+                        <img src="https://cdn.myanimelist.net/images/anime/6/79597.jpg" alt="Spirited Away">
+                        <div class="playlist-overlay">
+                            <h4>Spirited Away</h4>
+                            <p>Fantasy • Adventure</p>
+                            <div class="playlist-buttons">
+                                <button class="playlist-btn video-btn" onclick="showVideoModal('Spirited Away', 'https://www.youtube.com/embed/ByXuk9QrhA4?autoplay=1')"><i class="fas fa-play"></i> Video</button>
+                                <button class="playlist-btn show-btn" onclick="showDetailsWithAnime(4)"><i class="fas fa-eye"></i> Show</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- OPM -->
+                    <div class="playlist-item">
+                        <img src="https://cdn.myanimelist.net/images/anime/12/76056.jpg" alt="One Punch Man">
+                        <div class="playlist-overlay">
+                            <h4>One Punch Man</h4>
+                            <p>Comedy • Action</p>
+                            <div class="playlist-buttons">
+                                <button class="playlist-btn video-btn" onclick="showVideoModal('One Punch Man', 'https://www.youtube.com/embed/Poo-7mzMlSc?autoplay=1')"><i class="fas fa-play"></i> Video</button>
+                                <button class="playlist-btn show-btn" onclick="showDetailsWithAnime(5)"><i class="fas fa-eye"></i> Show</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- FMAB -->
+                    <div class="playlist-item">
+                        <img src="https://cdn.myanimelist.net/images/anime/1223/96541.jpg" alt="Fullmetal Alchemist: Brotherhood">
+                        <div class="playlist-overlay">
+                            <h4>Fullmetal Alchemist</h4>
+                            <p>Drama • Magic</p>
+                            <div class="playlist-buttons">
+                                <button class="playlist-btn video-btn" onclick="showVideoModal('Fullmetal Alchemist: Brotherhood', 'https://www.youtube.com/embed/u6KXgjLqSTg?autoplay=1')"><i class="fas fa-play"></i> Video</button>
+                                <button class="playlist-btn show-btn" onclick="showDetailsWithAnime(6)"><i class="fas fa-eye"></i> Show</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MOBILE PLAYLIST SECTION -->
+            <div class="mobile-playlist">
+                <h3 class="playlist-title">⭐ Popular Anime</h3>
+                <div class="mobile-carousel">
+                    <!-- JK -->
+                    <div class="carousel-item" onclick="showDetailsWithAnime(3)">
+                        <img src="https://cdn.myanimelist.net/images/anime/1171/109222.jpg" alt="Jujutsu Kaisen">
+                        <div class="carousel-overlay">
+                            <h4>Jujutsu Kaisen</h4>
+                            <p>Action • Supernatural</p>
+                        </div>
+                    </div>
+                    <!-- DS -->
+                    <div class="carousel-item" onclick="showDetailsWithAnime(1)">
+                        <img src="https://cdn.myanimelist.net/images/anime/1286/99889.jpg" alt="Demon Slayer">
+                        <div class="carousel-overlay">
+                            <h4>Demon Slayer</h4>
+                            <p>Action • Dark Fantasy</p>
+                        </div>
+                    </div>
+                    <!-- AOT -->
+                    <div class="carousel-item" onclick="showDetailsWithAnime(2)">
+                        <img src="https://cdn.myanimelist.net/images/anime/10/47347.jpg" alt="Attack on Titan">
+                        <div class="carousel-overlay">
+                            <h4>Attack on Titan</h4>
+                            <p>Action • Mystery</p>
+                        </div>
+                    </div>
+                     <!-- SA -->
+                    <div class="carousel-item" onclick="showDetailsWithAnime(4)">
+                        <img src="https://cdn.myanimelist.net/images/anime/6/79597.jpg" alt="Spirited Away">
+                        <div class="carousel-overlay">
+                            <h4>Spirited Away</h4>
+                            <p>Fantasy • Adventure</p>
+                        </div>
+                    </div>
+                     <!-- OPM -->
+                    <div class="carousel-item" onclick="showDetailsWithAnime(5)">
+                        <img src="https://cdn.myanimelist.net/images/anime/12/76056.jpg" alt="One Punch Man">
+                        <div class="carousel-overlay">
+                            <h4>One Punch Man</h4>
+                            <p>Comedy • Action</p>
+                        </div>
+                    </div>
+                    <!-- FMAB -->
+                    <div class="carousel-item" onclick="showDetailsWithAnime(6)">
+                        <img src="https://cdn.myanimelist.net/images/anime/1223/96541.jpg" alt="Fullmetal Alchemist">
+                        <div class="carousel-overlay">
+                            <h4>Fullmetal Alchemist</h4>
+                            <p>Drama • Magic</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ====== FREE WATCH PAGE ====== -->
+        <div id="freeWatchPage" class="page hidden-page">
+            <div class="search-wrapper" style="margin-top: 80px; text-align: center; color: white;">
+                <h2 style="margin-bottom: 10px;"><i class="fas fa-play-circle" style="color: #2ecc71;"></i> Watch Free Anime</h2>
+                <p>New episodes and movies added by our admins!</p>
+            </div>
+            <div id="freeCardsContainer" class="cards-grid"></div>
+        </div>
+
+        <!-- ====== BROWSE PAGE ====== -->
+        <div id="browsePage" class="page hidden-page">
+            <div class="search-wrapper">
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search anime… (e.g. Demon, Attack, Spirited)">
+                    <button id="searchBtn"><i class="fas fa-filter"></i> Find</button>
+                </div>
+            </div>
+            <div id="cardsContainer" class="cards-grid"></div>
+        </div>
+
+        <!-- ====== DETAILS PAGE ====== -->
+        <div id="detailsPage" class="page hidden-page">
+            <div class="details-container" id="dynamicDetails"></div>
+        </div>
+
+        <!-- ====== LOGIN PAGE ====== -->
+        <div id="loginPage" class="page hidden-page">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <h2>Welcome Back</h2>
+                        <p>Login to your AnimeHorizon account</p>
+                    </div>
+                    <form id="loginForm" class="auth-form">
+                        <div class="form-group">
+                            <label for="loginEmail"><i class="fas fa-envelope"></i> Email</label>
+                            <input type="email" id="loginEmail" placeholder="your@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword"><i class="fas fa-lock"></i> Password</label>
+                            <input type="password" id="loginPassword" placeholder="••••••••" required>
+                        </div>
+                        <div class="form-remember">
+                            <input type="checkbox" id="rememberMe">
+                            <label for="rememberMe">Remember me</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full"><i class="fas fa-sign-in-alt"></i> Login</button>
+                    </form>
+                    <div class="auth-divider">Or</div>
+                    <div class="social-login">
+                        <button class="social-btn"><i class="fab fa-google"></i> Google</button>
+                        <button class="social-btn"><i class="fab fa-discord"></i> Discord</button>
+                    </div>
+                    <div class="auth-footer">
+                        Don't have an account? <button class="link-btn" id="toSignupFromLogin">Sign Up</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ====== SIGNUP PAGE ====== -->
+        <div id="signupPage" class="page hidden-page">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <h2>Join AnimeHorizon</h2>
+                        <p>Create your account and start discovering</p>
+                    </div>
+                    <form id="signupForm" class="auth-form">
+                        <div class="form-group">
+                            <label for="signupUsername"><i class="fas fa-user"></i> Username</label>
+                            <input type="text" id="signupUsername" placeholder="Choose a username" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signupEmail"><i class="fas fa-envelope"></i> Email</label>
+                            <input type="email" id="signupEmail" placeholder="your@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signupPassword"><i class="fas fa-lock"></i> Password</label>
+                            <input type="password" id="signupPassword" placeholder="••••••••" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signupConfirm"><i class="fas fa-check-circle"></i> Confirm Password</label>
+                            <input type="password" id="signupConfirm" placeholder="••••••••" required>
+                        </div>
+                        <div class="form-agree">
+                            <input type="checkbox" id="agreeTerms" required>
+                            <label for="agreeTerms">I agree to the Terms and Privacy Policy</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full"><i class="fas fa-user-plus"></i> Create Account</button>
+                    </form>
+                    <div class="auth-divider">Or</div>
+                    <div class="social-login">
+                        <button class="social-btn"><i class="fab fa-google"></i> Google</button>
+                        <button class="social-btn"><i class="fab fa-discord"></i> Discord</button>
+                    </div>
+                    <div class="auth-footer">
+                        Already have an account? <button class="link-btn" id="toLoginFromSignup">Login</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ====== PROFILE PAGE ====== -->
+        <div id="profilePage" class="page hidden-page">
+            <div class="profile-container">
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <div class="profile-avatar-wrapper">
+                            <img id="profileAvatarImg" src="https://via.placeholder.com/120?text=Avatar" alt="Profile Avatar" class="profile-avatar-img">
+                            <div class="profile-avatar-default" id="profileAvatarDefault"><i class="fas fa-user-circle"></i></div>
+                        </div>
+                        <div class="profile-info">
+                            <h2 id="profileUsername">User</h2>
+                            <p id="profileEmail">user@example.com</p>
+                        </div>
+                    </div>
+                    <div class="profile-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Member Since</span>
+                            <span class="stat-value" id="memberSince">-</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Account Status</span>
+                            <span class="stat-value" id="accountStatus">Active</span>
+                        </div>
+                    </div>
+                    <div class="profile-actions">
+                        <button id="editProfileBtn" class="btn btn-primary"><i class="fas fa-edit"></i> Edit Profile</button>
+                        <button id="logoutBtn" class="btn btn-secondary"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ====== EDIT PROFILE MODAL ====== -->
+        <div id="editProfileModal" class="modal hidden-modal">
+            <div class="modal-content" style="max-width: 500px;">
+                <div class="modal-header">
+                    <h2>Edit Profile</h2>
+                    <button class="modal-close" id="closeEditModal"><i class="fas fa-times"></i></button>
+                </div>
+                <div class="modal-body">
+                    <div class="edit-profile-section">
+                        <label>Profile Avatar URL:</label>
+                        <input type="text" id="avatarUrlInput" placeholder="https://example.com/avatar.jpg" class="form-input">
+                        <small>Or leave empty to use default avatar</small>
+                    </div>
+                    <div class="edit-profile-section">
+                        <label>Profile Name:</label>
+                        <input type="text" id="profileNameInput" placeholder="Enter your name" class="form-input">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="saveProfileBtn" class="btn btn-primary"><i class="fas fa-save"></i> Save Changes</button>
+                    <button id="cancelEditBtn" class="btn btn-secondary"><i class="fas fa-times"></i> Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ====== AI PICKS PAGE ====== -->
+        <div id="aiPage" class="page hidden-page">
+            <div class="ai-container">
+                <div class="ai-header">
+                    <h2><i class="fas fa-brain"></i> AI Recommendations</h2>
+                    <p>Get personalised anime suggestions powered by AI</p>
+                </div>
+                <div class="ai-quiz">
+                    <h3>Tell us your preferences</h3>
+                    <div class="quiz-options">
+                        <div class="quiz-group">
+                            <label>Favourite Genre:</label>
+                            <div class="choice-buttons">
+                                <button class="choice-btn" data-genre="Action">Action</button>
+                                <button class="choice-btn" data-genre="Drama">Drama</button>
+                                <button class="choice-btn" data-genre="Fantasy">Fantasy</button>
+                                <button class="choice-btn" data-genre="Comedy">Comedy</button>
+                                <button class="choice-btn" data-genre="Supernatural">Supernatural</button>
+                                <button class="choice-btn" data-genre="Adventure">Adventure</button>
+                            </div>
+                        </div>
+                        <div class="quiz-group">
+                            <label>Mood:</label>
+                            <div class="choice-buttons">
+                                <button class="mood-btn" data-mood="Intense">Intense</button>
+                                <button class="mood-btn" data-mood="Relaxing">Relaxing</button>
+                                <button class="mood-btn" data-mood="Emotional">Emotional</button>
+                                <button class="mood-btn" data-mood="Fun">Fun</button>
+                                <button class="mood-btn" data-mood="Mysterious">Mysterious</button>
+                                <button class="mood-btn" data-mood="Dark">Dark</button>
+                            </div>
+                        </div>
+                    </div>
+                    <button id="getAIRecsBtn" class="btn btn-primary btn-large"><i class="fas fa-wand-magic-sparkles"></i> Get AI Recommendations</button>
+                </div>
+                <div id="aiRecommendations" class="ai-results hidden">
+                    <h3>AI-Picked For You</h3>
+                    <p id="aiExplanation" class="ai-explanation"></p>
+                    <div id="aiRecCardsContainer" class="cards-grid"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ====== AI CHATBOT ====== -->
+        <div id="aiChatbot" class="ai-chatbot">
+            <div class="chatbot-header">
+                <h4><i class="fas fa-robot"></i> AnimeBot</h4>
+                <button class="chatbot-close" id="closeChatbot"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="chatbot-messages" id="chatbotMessages">
+                <div class="message bot-message">
+                    <p>Hello! I'm AnimeBot. Ask me about anime recommendations!</p>
+                </div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="chatbotInput" placeholder="Ask me anything…">
+                <button id="sendChatBtn"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+
+        <button id="chatbotToggle" class="chatbot-toggle" title="Open AI Chat">
+            <i class="fas fa-comment-dots"></i>
+        </button>
+
+        <footer>
+            <i class="fas fa-tv"></i> Stream your fantasy | Immerse in epic stories
+        </footer>
+    </div>
+
+    <!-- VIDEO MODAL -->
+    <div id="videoModal" class="modal hidden-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeModal"><i class="fas fa-times"></i></button>
+            <div class="modal-video">
+                <video id="modalVideo" width="100%" height="auto" controls>
+                    <source src="" type="video/mp4">
+                </video>
+            </div>
+            <h3 id="videoTitle"></h3>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Card - Editable Profile</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="portfolio-style.css">
+</head>
+
+<body>
+    <div class="portfolio-container">
+        <!-- Portfolio Card -->
+        <div class="portfolio-card">
+
+            <!-- Background Decoration -->
+            <div class="card-background"></div>
+
+            <!-- Mode Toggle -->
+            <div class="mode-toggle">
+                <button class="toggle-btn" id="viewModeBtn" title="View Mode">
+                    <i class="fas fa-eye"></i>
+                </button>
+                <button class="toggle-btn active" id="editModeBtn" title="Edit Mode">
+                    <i class="fas fa-edit"></i>
+                </button>
+            </div>
+
+            <!-- Avatar Section -->
+            <div class="avatar-section">
+                <div class="avatar-wrapper">
+                    <img id="avatarImg" src="desktop_6.avif" alt="Profile Avatar" class="avatar">
+                    <div class="avatar-overlay" id="avatarOverlay">
+                        <button class="avatar-btn" id="changeAvatarBtn" title="Change Avatar">
+                            <i class="fas fa-camera"></i>
+                        </button>
+                    </div>
+                </div>
+                <input type="file" id="avatarInput" accept="image/*" style="display: none;">
+            </div>
+
+            <!-- Avatar Selector Modal -->
+            <div class="avatar-modal" id="avatarModal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Select Avatar</h3>
+                        <button class="close-modal" id="closeAvatarModal">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="avatar-grid" id="avatarGrid">
+                            <!-- Avatars will be dynamically generated here -->
+                        </div>
+                        <div class="upload-section">
+                            <p class="upload-label">Or upload your own:</p>
+                            <button class="upload-btn" id="uploadCustomBtn">
+                                <i class="fas fa-cloud-upload-alt"></i> Upload Image
+                            </button>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" id="cancelAvatarModal">Cancel</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Info Section -->
+            <div class="profile-content">
+
+                <!-- Name -->
+                <div class="info-field">
+                    <label for="nameInput" class="info-label">Full Name</label>
+                    <input type="text" id="nameInput" class="info-input" value="John Doe" placeholder="Enter your full name" readonly>
+                    <span class="edit-icon"><i class="fas fa-pen"></i></span>
+                </div>
+
+                <!-- Title/Job -->
+                <div class="info-field">
+                    <label for="titleInput" class="info-label">Professional Title</label>
+                    <input type="text" id="titleInput" class="info-input" value="Full Stack Developer | UI/UX Designer" placeholder="Your professional title" readonly>
+                    <span class="edit-icon"><i class="fas fa-pen"></i></span>
+                </div>
+
+                <!-- Email -->
+                <div class="info-field">
+                    <label for="emailInput" class="info-label">Email Address</label>
+                    <input type="email" id="emailInput" class="info-input" value="john.doe@example.com" placeholder="your.email@example.com" readonly>
+                    <span class="edit-icon"><i class="fas fa-pen"></i></span>
+                </div>
+
+                <!-- Bio -->
+                <div class="info-field">
+                    <label for="bioInput" class="info-label">Bio</label>
+                    <textarea id="bioInput" class="info-input bio-input" placeholder="Write a short bio about yourself..." readonly>Passionate about creating beautiful and functional digital experiences. Coffee enthusiast and open-source contributor.</textarea>
+                    <span class="edit-icon"><i class="fas fa-pen"></i></span>
+                </div>
+
+                <!-- Location -->
+                <div class="info-field">
+                    <label for="locationInput" class="info-label">Location</label>
+                    <input type="text" id="locationInput" class="info-input" value="San Francisco, CA" placeholder="Your location" readonly>
+                    <span class="edit-icon"><i class="fas fa-pen"></i></span>
+                </div>
+
+                <!-- Social Links -->
+                <div class="social-section">
+                    <label class="info-label">Social Links</label>
+                    <div class="social-links">
+                        <div class="social-item">
+                            <span class="social-label">
+                                <i class="fab fa-github"></i> GitHub
+                            </span>
+                            <input type="text" id="githubInput" class="social-input" value="github.com/johndoe" placeholder="GitHub profile" readonly>
+                            <span class="edit-icon"><i class="fas fa-pen"></i></span>
+                        </div>
+                        <div class="social-item">
+                            <span class="social-label">
+                                <i class="fab fa-linkedin"></i> LinkedIn
+                            </span>
+                            <input type="text" id="linkedinInput" class="social-input" value="linkedin.com/in/johndoe" placeholder="LinkedIn profile" readonly>
+                            <span class="edit-icon"><i class="fas fa-pen"></i></span>
+                        </div>
+                        <div class="social-item">
+                            <span class="social-label">
+                                <i class="fab fa-twitter"></i> Twitter
+                            </span>
+                            <input type="text" id="twitterInput" class="social-input" value="@johndoe" placeholder="Twitter handle" readonly>
+                            <span class="edit-icon"><i class="fas fa-pen"></i></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skills -->
+                <div class="skills-section">
+                    <label class="info-label">Skills & Tags</label>
+                    <div class="skills-container" id="skillsContainer">
+                        <span class="skill-tag">JavaScript <i class="fas fa-times"></i></span>
+                        <span class="skill-tag">React <i class="fas fa-times"></i></span>
+                        <span class="skill-tag">UI Design <i class="fas fa-times"></i></span>
+                        <span class="skill-tag">Web Development <i class="fas fa-times"></i></span>
+                    </div>
+                    <input type="text" id="skillInput" class="skill-input" placeholder="Add a skill and press Enter" readonly style="display: none;">
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="btn btn-cancel" id="cancelBtn" style="display: none;">
+                    <i class="fas fa-times"></i> Cancel
+                </button>
+                <button class="btn btn-save" id="saveBtn" style="display: none;">
+                    <i class="fas fa-check"></i> Save Changes
+                </button>
+                <button class="btn btn-download" id="downloadBtn" title="Download as JSON">
+                    <i class="fas fa-download"></i> Export
+                </button>
+                <button class="btn btn-share" id="shareBtn" title="Share Profile">
+                    <i class="fas fa-share-alt"></i> Share
+                </button>
+            </div>
+
+            <!-- Status Message -->
+            <div class="status-message" id="statusMessage"></div>
+        </div>
+    </div>
+
+    <script src="portfolio-script.js"></script>
+</body>
+
+</html>

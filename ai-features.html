@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Anime - Features Demo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .header {
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+        
+        .header p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        
+        .section {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .section h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: #667eea;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        
+        .controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .control-group label {
+            font-weight: 600;
+            color: #667eea;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+        
+        .control-group input,
+        .control-group select {
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .control-group input:focus,
+        .control-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+            border: 2px solid #667eea;
+        }
+        
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+        
+        .anime-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .anime-card {
+            background: #f9f9f9;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .anime-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .anime-image {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+        }
+        
+        .anime-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .anime-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .anime-card:hover .anime-overlay {
+            opacity: 1;
+        }
+        
+        .anime-rating {
+            background: #667eea;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        
+        .anime-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .anime-btn {
+            padding: 0.6rem 1rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+        
+        .watch-btn {
+            background: #667eea;
+            color: white;
+        }
+        
+        .watch-btn:hover {
+            background: #764ba2;
+        }
+        
+        .info-btn {
+            background: white;
+            color: #667eea;
+        }
+        
+        .info-btn:hover {
+            background: #f0f0f0;
+        }
+        
+        .anime-info {
+            padding: 1rem;
+        }
+        
+        .anime-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+        
+        .anime-genre {
+            font-size: 0.85rem;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .anime-synopsis {
+            font-size: 0.85rem;
+            color: #666;
+            line-height: 1.4;
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 2rem;
+            color: #999;
+            font-size: 1.1rem;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: #667eea;
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+        
+        .modal-body {
+            padding: 2rem;
+        }
+        
+        .modal-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+        
+        .modal-info h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+        
+        .modal-info p {
+            margin-bottom: 0.8rem;
+            line-height: 1.6;
+            color: #666;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: #667eea;
+        }
+        
+        .loading-spinner {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border: 4px solid #e0e0e0;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            .controls {
+                grid-template-columns: 1fr;
+            }
+            .anime-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <h1>
+            <i class="fas fa-brain"></i> AI Anime Recommender
+        </h1>
+        <p>Smart Recommendations, Advanced Filters & AI-Powered Search</p>
+    </div>
+
+    <div class="container">
+        <!-- STATS SECTION -->
+        <div class="section">
+            <h2><i class="fas fa-chart-bar"></i> Database Statistics</h2>
+            <div class="stats-grid" id="statsContainer">
+                <div class="loading">
+                    <div class="loading-spinner"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI PICKS -->
+        <div class="section">
+            <h2><i class="fas fa-wand-magic-sparkles"></i> AI Picks</h2>
+            <p style="margin-bottom: 1rem; color: #666;">AI-powered recommendations based on ratings and popularity</p>
+            <div class="button-group">
+                <button class="btn btn-primary" onclick="loadAIPicks()">
+                    <i class="fas fa-sparkles"></i> Get AI Recommendations
+                </button>
+            </div>
+            <div class="anime-grid" id="aiPicksContainer"></div>
+        </div>
+
+        <!-- TOP RATED -->
+        <div class="section">
+            <h2><i class="fas fa-star"></i> Top Rated</h2>
+            <p style="margin-bottom: 1rem; color: #666;">Highest-rated animes in the database</p>
+            <div class="button-group">
+                <button class="btn btn-primary" onclick="loadTopRated()">
+                    <i class="fas fa-fire"></i> Show Top Rated
+                </button>
+            </div>
+            <div class="anime-grid" id="topRatedContainer"></div>
+        </div>
+
+        <!-- SEARCH & FILTER -->
+        <div class="section">
+            <h2><i class="fas fa-sliders-h"></i> Advanced Search & Filter</h2>
+            <div class="controls">
+                <div class="control-group">
+                    <label for="searchInput">Search Title/Genre/Synopsis</label>
+                    <input type="text" id="searchInput" placeholder="e.g., Action, Death Note...">
+                </div>
+                <div class="control-group">
+                    <label for="genreFilter">Filter by Genre</label>
+                    <select id="genreFilter">
+                        <option value="">All Genres</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label for="minRating">Minimum Rating</label>
+                    <input type="number" id="minRating" min="0" max="10" step="0.1" placeholder="0" value="0">
+                </div>
+                <div class="control-group">
+                    <label for="maxRating">Maximum Rating</label>
+                    <input type="number" id="maxRating" min="0" max="10" step="0.1" placeholder="10" value="10">
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-primary" onclick="handleSearch()">
+                    <i class="fas fa-search"></i> Search
+                </button>
+                <button class="btn btn-primary" onclick="handleAdvancedFilter()">
+                    <i class="fas fa-filter"></i> Apply Filters
+                </button>
+                <button class="btn btn-secondary" onclick="resetFilters()">
+                    <i class="fas fa-redo"></i> Reset
+                </button>
+            </div>
+
+            <div class="anime-grid" id="filterResultsContainer"></div>
+        </div>
+
+        <!-- ALL ANIMES -->
+        <div class="section">
+            <h2><i class="fas fa-list"></i> All Animes</h2>
+            <div class="button-group">
+                <button class="btn btn-primary" onclick="loadAllAnimes()">
+                    <i class="fas fa-download"></i> Load All
+                </button>
+            </div>
+            <div class="anime-grid" id="allAnimesContainer"></div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="api-integration.js"></script>
+    <script>
+        // Load stats on page load
+        document.addEventListener('DOMContentLoaded', async() => {
+            await loadStats();
+            await loadGenreOptions();
+        });
+
+        // Load stats
+        async function loadStats() {
+            const stats = await getStats();
+            if (!stats) return;
+
+            const container = document.getElementById('statsContainer');
+            container.innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-value">${stats.totalAnimes}</div>
+                    <div class="stat-label">Total Animes</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">${stats.avgRating.toFixed(1)}</div>
+                    <div class="stat-label">Avg Rating</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">${stats.genres.length}</div>
+                    <div class="stat-label">Genres</div>
+                </div>
+            `;
+        }
+
+        // Load AI picks
+        async function loadAIPicks() {
+            document.getElementById('aiPicksContainer').innerHTML = '<div class="loading"><div class="loading-spinner"></div></div>';
+            const animes = await getAIPicks(8);
+            renderAnimes(animes, 'aiPicksContainer');
+        }
+
+        // Load top rated
+        async function loadTopRated() {
+            document.getElementById('topRatedContainer').innerHTML = '<div class="loading"><div class="loading-spinner"></div></div>';
+            const animes = await getTopRated(6);
+            renderAnimes(animes, 'topRatedContainer');
+        }
+
+        // Load all animes
+        async function loadAllAnimes() {
+            document.getElementById('allAnimesContainer').innerHTML = '<div class="loading"><div class="loading-spinner"></div></div>';
+            const animes = await getAllAnimes();
+            renderAnimes(animes, 'allAnimesContainer');
+        }
+
+        // Load genre options
+        async function loadGenreOptions() {
+            const stats = await getStats();
+            if (!stats || !stats.genres) return;
+
+            const genreSelect = document.getElementById('genreFilter');
+            stats.genres.forEach(genre => {
+                const option = document.createElement('option');
+                option.value = genre;
+                option.textContent = genre;
+                genreSelect.appendChild(option);
+            });
+        }
+
+        // Handle search
+        async function handleSearch() {
+            const searchInput = document.getElementById('searchInput');
+            const query = searchInput.value.trim();
+
+            if (!query) {
+                alert('Please enter a search term');
+                return;
+            }
+
+            document.getElementById('filterResultsContainer').innerHTML = '<div class="loading"><div class="loading-spinner"></div></div>';
+            const results = await searchAnimes(query);
+            renderAnimes(results, 'filterResultsContainer');
+        }
+
+        // Handle advanced filter
+        async function handleAdvancedFilter() {
+            const minRating = parseFloat(document.getElementById('minRating').value || 0);
+            const maxRating = parseFloat(document.getElementById('maxRating').value || 10);
+            const genre = document.getElementById('genreFilter').value || '';
+
+            const filters = {};
+            if (genre) filters.genre = genre;
+            if (minRating > 0) filters.min_rating = minRating;
+            if (maxRating < 10) filters.max_rating = maxRating;
+
+            document.getElementById('filterResultsContainer').innerHTML = '<div class="loading"><div class="loading-spinner"></div></div>';
+            const results = await filterAnimes(filters);
+            renderAnimes(results, 'filterResultsContainer');
+        }
+
+        // Reset filters
+        async function resetFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('genreFilter').value = '';
+            document.getElementById('minRating').value = 0;
+            document.getElementById('maxRating').value = 10;
+            document.getElementById('filterResultsContainer').innerHTML = '';
+        }
+
+        // Allow search on Enter key
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('searchInput').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') handleSearch();
+            });
+        });
+    </script>
+</body>
+
+</html>
